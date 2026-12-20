@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kripteka – kriptovaliutų mokesčiai VMI</title>
+<meta name="description" content="Kripteka iš biržų ir piniginių istorijos apskaičiuoja kriptovaliutų pelną FIFO metodu ir paruošia pagalbą VMI deklaracijai. Nemokama beta Windows kompiuteriui, duomenys lieka tavo kompiuteryje.">
+<link rel="stylesheet" href="/style.css">
+<style>
+.hero{padding:64px 0 56px}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center}
+.hero p.lead{font-size:19px;color:var(--soft)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.mock svg{width:100%;height:auto;display:block}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;margin-bottom:12px}
+.steps{padding:0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.dl{background:var(--acc);color:var(--acc-ink);border-top:0}
+.dl .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.dl a.btn{background:#fff;color:#141110}
+.dl ol{margin:0;padding-left:22px}
+.dl li{margin-bottom:8px}
+.dl .box{background:rgba(0,0,0,.14);border-radius:14px;padding:22px}
+@media (max-width:860px){.dl .wrap{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details p{margin:10px 0 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><b>K</b>Kripteka</a>
+  <div class="links"><a href="#funkcijos">Funkcijos</a><a href="#kaip">Kaip veikia</a><a href="#privatumas">Privatumas</a><a href="#duk">DUK</a></div>
+  <a class="btn" href="#atsisiusti">Atsisiųsti beta</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="tag">Nemokama beta · Windows · Lietuvai</span>
+    <h1>Kriptovaliutų mokesčiai be Excel'io ir spėliojimų</h1>
+    <p class="lead">Kripteka iš biržų ir piniginių istorijos apskaičiuoja pelną FIFO metodu, atskiria atlygius ir paruošia pagalbą GPM311 deklaracijai. Tavo duomenys lieka tik tavo kompiuteryje.</p>
+    <div class="cta"><a class="btn" href="#atsisiusti">Atsisiųsti nemokamai</a><a class="btn ghost" href="#kaip">Kaip tai veikia</a></div>
+    <p class="small">Beta galioja iki 2027-02-01. Skaičiuoklė, ne mokesčių konsultacija.</p>
+  </div>
+  <div class="mock" aria-label="Programos lango iliustracija su pavyzdiniais skaičiais">
+    <svg viewBox="0 0 480 300" role="img" aria-label="Pavyzdinė ataskaita: rezultatas pagal metus">
+      <rect x="0" y="0" width="480" height="300" rx="12" fill="none"/>
+      <text x="16" y="30" font-size="15" font-weight="700" fill="currentColor">Rezultatas pagal metus</text>
+      <text x="16" y="50" font-size="12" fill="currentColor" opacity=".6">pavyzdiniai skaičiai</text>
+      <line x1="40" y1="200" x2="460" y2="200" stroke="currentColor" opacity=".25"/>
+      <rect x="60" y="150" width="46" height="50" rx="4" fill="#ff4a1c" opacity=".55"/>
+      <rect x="140" y="170" width="46" height="30" rx="4" fill="#ff4a1c" opacity=".55"/>
+      <rect x="220" y="200" width="46" height="34" rx="4" fill="currentColor" opacity=".3"/>
+      <rect x="300" y="80" width="46" height="120" rx="4" fill="#ff4a1c"/>
+      <rect x="380" y="200" width="46" height="22" rx="4" fill="currentColor" opacity=".3"/>
+      <g font-size="12" fill="currentColor" opacity=".7" text-anchor="middle">
+        <text x="83" y="256">2021</text><text x="163" y="256">2022</text><text x="243" y="256">2023</text><text x="323" y="256">2024</text><text x="403" y="256">2025</text>
+      </g>
+      <text x="323" y="70" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle">pelnas</text>
+      <text x="243" y="250" font-size="11" fill="currentColor" opacity=".6" text-anchor="middle" dy="22">nuostolis</text>
+    </svg>
+  </div>
+</div></header>
+
+<section id="funkcijos"><div class="wrap">
+  <h2>Ką Kripteka daro už tave</h2>
+  <div class="grid" style="margin-top:28px">
+    <div class="card"><h3>Importas iš biržų</h3><p>CSV, XLSX ar ZIP: formatas atpažįstamas automatiškai. Importo vedlys parodo, kokius failus atsisiųsti iš kiekvienos biržos.</p></div>
+    <div class="card"><h3>FIFO ir pervedimai</h3><p>Savikaina skaičiuojama FIFO metodu, pervedimai tarp tavo biržų ir piniginių susiejami, kad neatsirastų netikro pelno.</p></div>
+    <div class="card"><h3>Atlygiai atskirai</h3><p>Staking, Earn ir airdrop atlygiai vertinami gavimo dieną ir rodomi atskirai nuo pardavimų pelno.</p></div>
+    <div class="card"><h3>Pagalba VMI deklaracijai</h3><p>Excel ataskaita su pajamomis ir išlaidomis pagal metus, GPM311 pagalba ir audito priedu: iš kur paimta kiekvieno pardavimo savikaina.</p></div>
+    <div class="card"><h3>Patikra</h3><p>Programa pati parodo spragas: trūkstamus pirkimus, nežinomos kilmės įnešimus, laikotarpius be duomenų.</p></div>
+    <div class="card"><h3>Portfelis ir grafikai</h3><p>Dabartinė vertė, pelnas ar nuostolis kiekvienai monetai, pasiskirstymas pagal biržas ir istorija.</p></div>
+  </div>
+  <div class="chips" aria-label="Palaikomi šaltiniai">
+    <span>Binance</span><span>Kraken</span><span>Bybit</span><span>Coinbase</span><span>Revolut</span><span>Robinhood</span><span>KuCoin</span><span>MEXC</span><span>Bitstamp</span><span>Exodus</span><span>Ledger Live</span><span>Trezor</span><span>Keplr</span><span>Polkadot (Subscan)</span><span>Bitcoin ir EVM piniginės</span>
+  </div>
+  <p class="small" style="margin-top:12px">Kai kurių biržų formatai dar tikrinami su tikrais failais. Jei failas neatpažįstamas, pranešk – pataisysim.</p>
+</div></section>
+
+<section id="kaip"><div class="wrap">
+  <h2>Trys žingsniai iki ataskaitos</h2>
+  <ol class="steps" style="margin-top:28px">
+    <li><h3>Atsisiųsk istoriją</h3><p>Importo vedlys parodo, kur biržoje rasti eksportą. Biržų API raktai – tik skaitymo, jų galima ir nenaudoti.</p></li>
+    <li><h3>Įkelk ir peržiūrėk</h3><p>Nutempk failus į programą. „Patikra“ parodys, ko trūksta ir ką verta patikslinti.</p></li>
+    <li><h3>Atsisiųsk ataskaitą</h3><p>VMI Excel ataskaita su metodika, pajamomis ir išlaidomis pagal metus bei audito priedu.</p></li>
+  </ol>
+</div></section>
+
+<section id="privatumas"><div class="wrap">
+  <h2>Tavo duomenys lieka pas tave</h2>
+  <div class="grid" style="margin-top:28px">
+    <div class="card"><h3>Be serverio</h3><p>Sandoriai, likučiai ir ataskaitos saugomi tik tavo kompiuteryje. Programa jų niekur nesiunčia.</p></div>
+    <div class="card"><h3>Tik skaitymo raktai</h3><p>API raktai laikomi Windows kredencialų saugykloje. Naudok tik raktus be prekybos ir išėmimo teisių.</p></div>
+    <div class="card"><h3>Jokių seed frazių</h3><p>Programa niekada neprašo seed frazės ar privačių raktų. Piniginėms užtenka viešo adreso.</p></div>
+    <div class="card"><h3>Be telemetrijos</h3><p>Nėra analitikos ar sekimo. Diagnostikos paketą, jei nori, siunti pats – jame nėra sumų, adresų ir raktų.</p></div>
+  </div>
+  <p class="small" style="margin-top:16px">Daugiau: <a href="/privatumas/">privatumas ir beta sąlygos</a>.</p>
+</div></section>
+
+<section id="atsisiusti" class="dl"><div class="wrap">
+  <div>
+    <h2>Atsisiųsk nemokamą beta</h2>
+    <p>Windows 10 ir 11. Versija 1.2.0, galioja iki 2027-02-01 – apie naujesnę versiją programa praneš pati.</p>
+    <div class="cta"><a class="btn" href="https://github.com/Kripteka/kripteka-beta/releases/download/v1.2.0/Kripteka_beta_1.2.0.zip">Atsisiųsti ZIP (71 MB)</a></div>
+    <p class="small" style="color:inherit;opacity:.85">Failas talpinamas GitHub. SHA256: <code>2F998B5A5FC5BC8844A30C2AEDACE495F7C32D16AC97E25438E0F9324F03A1F0</code></p>
+  </div>
+  <div class="box">
+    <h3>Kaip įdiegti</h3>
+    <ol>
+      <li>Atsisiųstą ZIP išarchyvuok (dešinys pelės klavišas → „Extract All“).</li>
+      <li>Paleisk <b>Kripteka.exe</b>.</li>
+      <li>Jei Windows parodys „Windows protected your PC“, spausk <b>More info → Run anyway</b>. Programa dar nepasirašyta skaitmeniniu parašu, todėl Windows jos neatpažįsta.</li>
+      <li>Perskaityk ir patvirtink beta sąlygas – ir gali pradėti.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="duk"><div class="wrap">
+  <h2>Dažni klausimai</h2>
+  <details><summary>Ar tai mokesčių konsultacija?</summary><p>Ne. Kripteka – skaičiuoklė pagal viešai paskelbtą VMI paaiškinimą. Prieš deklaruodamas rezultatus pasitikrink pats ir, jei abejoji, pasitark su VMI (tel. 1882) ar mokesčių specialistu.</p></details>
+  <details><summary>Kiek kainuoja?</summary><p>Beta versija nemokama. Ateityje bus mokama versija; beta testuotojai apie ją sužinos pirmi.</p></details>
+  <details><summary>Ar veikia Mac ar telefone?</summary><p>Kol kas tik Windows kompiuteryje.</p></details>
+  <details><summary>Ar mano duomenys kur nors siunčiami?</summary><p>Ne. Internetu kreipiamasi tik į biržų API (tavo tik skaitymo raktais), viešus kainų ir valiutų kursų šaltinius bei blokų naršykles tavo nurodytiems viešiems adresams.</p></details>
+  <details><summary>Ką daryti radus klaidą?</summary><p>Programoje: Įrankiai → Pranešti apie klaidą. Arba <a href="/klaida/">čia</a>.</p></details>
+  <details><summary>Kas bus, kai beta baigs galioti?</summary><p>Programa nebeatsidarys, bet tavo duomenys liks kompiuteryje. Atsisiuntus naujesnę versiją, viskas bus matoma iš karto.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>Kripteka</b> · kriptovaliutų mokesčių skaičiuoklė · <a href="/privatumas/">Privatumas ir sąlygos</a> · <a href="/klaida/">Pranešti apie klaidą</a></p>
+  <p>Kripteka nėra mokesčių konsultantas; rezultatus pasitikrink su VMI (tel. 1882) ar specialistu. Kainos: CoinGecko ir Binance vieši duomenys. Biržų ir monetų pavadinimai priklauso jų savininkams ir naudojami tik šaltiniams atpažinti; Kripteka su jais nesusijusi.</p>
+  <p>© 2026 Kripteka</p>
+</div></footer>
+</body>
+</html>
