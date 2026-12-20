@@ -84,7 +84,7 @@
   </div>
   <div id="video" class="hv">
     <p class="small" style="margin-bottom:12px;text-align:center"><b style="color:#fff">▶ Pažiūrėk, kaip veikia</b> · 43 s · rodomi išgalvoti demo duomenys</p>
-    <div class="vid"><video controls playsinline preload="none" poster="/video/kripteka-demo.jpg" width="1920" height="1080"><source src="/video/kripteka-demo-v3.mp4" type="video/mp4">Tavo naršyklė nerodo vaizdo įrašo – <a href="/video/kripteka-demo-v3.mp4">atsisiųsk jį</a>.</video></div>
+    <div class="vid" id="vidbox"><button class="vplay" id="vplay" aria-label="Paleisti vaizdo įrašą"><span></span></button><video playsinline preload="none" poster="/video/kripteka-demo.jpg" width="1920" height="1080"><source src="/video/kripteka-demo-v3.mp4" type="video/mp4">Tavo naršyklė nerodo vaizdo įrašo – <a href="/video/kripteka-demo-v3.mp4">atsisiųsk jį</a>.</video></div>
   </div>
 </section>
 
@@ -176,5 +176,12 @@
   </div>
   <div><p><a href="/privatumas/">Privatumas ir sąlygos</a></p><p><a href="/klaida/">Pranešti apie klaidą</a></p><p style="margin-top:10px">© 2026 Kripteka. Visos teisės saugomos.</p><p class="small" style="max-width:260px">Kopijuoti, platinti ar dekompiliuoti programą be leidimo draudžiama.</p></div>
 </div></footer>
+<script>
+(function(){var b=document.getElementById('vidbox');if(!b)return;var v=b.querySelector('video'),p=document.getElementById('vplay');
+function go(){if(!v.controls){v.controls=true;p.style.display='none';}v.play();}
+p.addEventListener('click',function(e){e.stopPropagation();go();});
+v.addEventListener('click',function(){if(!v.controls)go();});
+v.addEventListener('play',function(){p.style.display='none';v.controls=true;});})();
+</script>
 </body>
 </html>
