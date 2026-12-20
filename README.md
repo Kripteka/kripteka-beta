@@ -6,7 +6,7 @@ Kripteka iš biržų ir piniginių istorijos apskaičiuoja kriptovaliutų pelną
 
 ## Atsisiųsti
 
-Naujausia versija – skiltyje [Releases](https://github.com/Kripteka/kripteka-beta/releases/latest).
+Naujausia versija – skiltyje [Releases](https://github.com/Kripteka/kripteka-beta/releases).
 
 1. Atsisiųsk `Kripteka_beta_<versija>.zip`.
 2. Išarchyvuok ir paleisk `Kripteka.exe`.
