@@ -129,7 +129,7 @@
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Sandoriai, likučiai ir ataskaitos saugomi tik tavo kompiuteryje.</span></li>
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>API raktai – Windows kredencialų saugykloje; naudok tik be prekybos ir išėmimo teisių.</span></li>
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Niekada neprašome seed frazės ar privačių raktų – piniginėms užtenka viešo adreso.</span></li>
-    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Be telemetrijos ir analitikos – ir programoje, ir šioje svetainėje.</span></li>
+    <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Programa be telemetrijos. Svetainėje – tik anoniminė lankytojų statistika, be slapukų.</span></li>
     <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Diagnostikos paketą (be sumų, adresų ir raktų) sukuri ir išsiunti tik pats.</span></li>
   </ul>
 </section>
@@ -139,8 +139,16 @@
     <div>
       <h2 style="font-size:36px;margin-bottom:14px">Atsisiųsk nemokamą beta</h2>
       <p class="lead" style="font-size:17px;margin-bottom:24px">Windows 10 ir 11. Versija 1.2.1 galioja iki 2027-02-01 – apie naujesnę programa praneš pati. Mainais tik tavo pastabos ir rastos klaidos.</p>
-      <a class="btn" href="https://github.com/Kripteka/kripteka-beta/releases/download/v1.2.1/Kripteka_beta_1.2.1_nuitka.zip">Atsisiųsti ZIP (94 MB)</a>
-      <p class="small" style="margin-top:16px">Failas talpinamas GitHub. SHA256: <code>2F998B5A5FC5BC8844A30C2AEDACE495F7C32D16AC97E25438E0F9324F03A1F0</code></p>
+      <div id="reg">
+        <p class="small" style="margin-bottom:12px"><b style="color:#fff">1 žingsnis – trumpa registracija.</b> Užtrunka 20 sekundžių. El. paštu pranešime tik apie naujas versijas ir svarbias klaidas – jokios reklamos.</p>
+        <div class="regbox"><iframe id="tally" title="Kripteka beta registracija" loading="lazy" src="https://tally.so/embed/q5Pa7d?alignLeft=1&amp;hideTitle=1&amp;dynamicHeight=1" height="420"></iframe></div>
+        <p class="small" style="margin-top:10px">Duomenys saugomi ES (Tally, Belgija). Plačiau – <a href="/privatumas/#registracija">privatumo puslapyje</a>.</p>
+      </div>
+      <div id="dlok" hidden>
+        <p class="lead" style="font-size:17px;margin-bottom:16px;color:#34d399">✓ Ačiū, kad registravaisi!</p>
+        <a class="btn" href="https://github.com/Kripteka/kripteka-beta/releases/download/v1.2.1/Kripteka_beta_1.2.1_nuitka.zip">Atsisiųsti ZIP (94 MB)</a>
+        <p class="small" style="margin-top:16px">Failas talpinamas GitHub. SHA256: <code>9B72EE4DCB70E11D4B3B11CC6A9010A9C9ED8C25122D78BBABAADFBDB9EDBB73</code></p>
+      </div>
     </div>
     <div>
       <h3 style="font-size:20px">Kaip įdiegti</h3>
@@ -182,6 +190,17 @@ function go(){if(!v.controls){v.controls=true;p.style.display='none';}v.play();}
 p.addEventListener('click',function(e){e.stopPropagation();go();});
 v.addEventListener('click',function(){if(!v.controls)go();});
 v.addEventListener('play',function(){p.style.display='none';v.controls=true;});})();
+</script>
+<script>
+(function(){var reg=document.getElementById('reg'),ok=document.getElementById('dlok'),fr=document.getElementById('tally');if(!reg)return;
+function show(){reg.hidden=true;ok.hidden=false;try{localStorage.setItem('kripteka_reg','1')}catch(e){}}
+try{if(localStorage.getItem('kripteka_reg')==='1'){show();}}catch(e){}
+window.addEventListener('message',function(e){if(e.origin!=='https://tally.so')return;var d=e.data;
+ if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){if(d.indexOf('Tally.FormSubmitted')>-1){show();}return;}}
+ if(!d||!d.event)return;
+ if(d.event==='Tally.FormSubmitted'){show();}
+ if(d.event==='Tally.FormPageHeightChange'&&d.payload&&d.payload.height&&fr){fr.height=Math.max(200,d.payload.height)+'';}
+});})();
 </script>
 </body>
 </html>
