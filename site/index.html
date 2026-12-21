@@ -69,7 +69,7 @@
   <a class="brand" href="#top"><img src="/img/logo.png" alt="" width="40" height="40"><span><b>Kripteka</b><small>kripto mokesčiai VMI</small></span></a>
   <div class="menu">
     <a href="#video">Video</a><a href="#funkcijos">Funkcijos</a><a href="#kaip">Kaip veikia</a><a href="#privatumas">Privatumas</a><a href="#duk">DUK</a>
-    <a class="btn sm" href="#atsisiusti">Atsisiųsti beta</a>
+    <a class="btn sm js-reg" href="#atsisiusti">Registruotis</a>
   </div>
 </nav></header>
 
@@ -79,7 +79,7 @@
     <span class="pill">Nemokama beta · Lietuvai · VMI</span>
     <h1>Kriptovaliutų mokesčiai be Excel'io ir be spėliojimų</h1>
     <p class="lead">Įkelk biržų ir piniginių istoriją – Kripteka apskaičiuos pelną FIFO metodu, atskirs staking atlygius ir paruoš ataskaitą VMI deklaracijai. Visi duomenys lieka tavo kompiuteryje.</p>
-    <div class="cta"><a class="btn" href="#atsisiusti">Atsisiųsti nemokamai</a><a class="btn ghost" href="#kaip">Kaip tai veikia</a></div>
+    <div class="cta"><a class="btn js-reg" href="#atsisiusti">Registruotis ir atsisiųsti</a><a class="btn ghost" href="#kaip">Kaip tai veikia</a></div>
     <p class="small" style="margin-top:20px">Windows programa · beta galioja iki 2027-02-01 · ne mokesčių konsultacija</p>
   </div>
   <div id="video" class="hv">
@@ -194,13 +194,18 @@ v.addEventListener('play',function(){p.style.display='none';v.controls=true;});}
 <script src="https://tally.so/widgets/embed.js" async></script>
 <script>
 (function(){var reg=document.getElementById('reg'),ok=document.getElementById('dlok'),fr=document.getElementById('tally');if(!reg)return;
-function show(){reg.hidden=true;ok.hidden=false;try{ok.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}try{localStorage.setItem('kripteka_reg','1')}catch(e){}}
+function show(){reg.hidden=true;ok.hidden=false;document.querySelectorAll('.js-reg').forEach(function(x){x.textContent=x.classList.contains('sm')?'Atsisiųsti':'Atsisiųsti nemokamai';});try{ok.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}try{localStorage.setItem('kripteka_reg','1')}catch(e){}}
 try{if(localStorage.getItem('kripteka_reg')==='1'){show();}}catch(e){}
-var rb=document.getElementById('regbtn');
-if(rb)rb.addEventListener('click',function(){
+function openReg(e){
+ var done=false;try{done=localStorage.getItem('kripteka_reg')==='1'}catch(x){}
+ if(done){return;}            // jau registruotas – nuoroda tiesiog nuveda į atsisiuntimą
+ if(e)e.preventDefault();
  if(window.Tally&&Tally.openPopup){Tally.openPopup('q5Pa7d',{layout:'modal',width:560,hideTitle:true,overlay:true,autoClose:1500,onSubmit:function(){show();}});}
  else{window.open('https://tally.so/r/q5Pa7d','_blank','noopener');}
-});
+}
+document.querySelectorAll('.js-reg').forEach(function(a){a.addEventListener('click',openReg);});
+var rb=document.getElementById('regbtn');
+if(rb)rb.addEventListener('click',openReg);
 window.addEventListener('message',function(e){if(e.origin!=='https://tally.so')return;var d=e.data;
  if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){if(d.indexOf('Tally.FormSubmitted')>-1){show();}return;}}
  if(!d||!d.event)return;
