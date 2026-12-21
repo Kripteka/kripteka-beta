@@ -61,3 +61,4 @@ footer .brand img{width:32px;height:32px}
 button.btn{border:0;cursor:pointer;font:inherit;font-weight:600}
 #regform{margin-top:4px}
 #regform iframe{display:block;border:0;width:100%}
+[hidden]{display:none!important}
