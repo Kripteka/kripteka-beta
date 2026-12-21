@@ -6,7 +6,7 @@
 <title>Kripteka – kriptovaliutų mokesčiai VMI</title>
 <meta name="description" content="Kripteka iš biržų ir piniginių istorijos apskaičiuoja kriptovaliutų pelną FIFO metodu, atskiria atlygius ir paruošia ataskaitą VMI deklaracijai. Nemokama beta Windows kompiuteriui, duomenys lieka tavo kompiuteryje.">
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <style>
 .hero{padding:80px 0 56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero>div{flex:1 1 460px}
@@ -142,7 +142,6 @@
       <div id="reg">
         <p class="small" style="margin-bottom:12px"><b style="color:#fff">Trumpa registracija – 20 sekundžių.</b> El. paštu pranešime tik apie naujas versijas ir svarbias klaidas – jokios reklamos.</p>
         <button class="btn" id="regbtn" type="button">Registruotis ir atsisiųsti</button>
-        <div id="regform" hidden><iframe id="tally" title="Kripteka beta registracija" data-tally-src="https://tally.so/embed/q5Pa7d?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="520" frameborder="0"></iframe></div>
         <p class="small" style="margin-top:10px">Duomenys saugomi ES (Tally, Belgija). Plačiau – <a href="/privatumas/#registracija">privatumo puslapyje</a>.</p>
       </div>
       <div id="dlok" hidden>
@@ -201,11 +200,8 @@ function openReg(e){
  var done=false;try{done=localStorage.getItem('kripteka_reg')==='1'}catch(x){}
  if(done){return;}            // jau registruotas – nuoroda tiesiog nuveda į atsisiuntimą
  if(e)e.preventDefault();
- var box=document.getElementById('regform'),bt=document.getElementById('regbtn');
- box.hidden=false; if(bt){bt.hidden=true;bt.style.display="none";}
- if(window.Tally&&Tally.loadEmbeds){Tally.loadEmbeds();}
- else{var f=document.getElementById('tally');if(f&&!f.src)f.src=f.getAttribute('data-tally-src');}
- setTimeout(function(){document.getElementById('atsisiusti').scrollIntoView({behavior:'smooth',block:'start'});},50);
+ if(window.Tally&&Tally.openPopup){Tally.openPopup('q5Pa7d',{layout:'modal',width:560,hideTitle:true,overlay:true,autoClose:1500,onSubmit:function(){show();}});}
+ else{window.open('https://tally.so/r/q5Pa7d','_blank','noopener');}
 }
 document.querySelectorAll('.js-reg').forEach(function(a){a.addEventListener('click',openReg);});
 var rb=document.getElementById('regbtn');
